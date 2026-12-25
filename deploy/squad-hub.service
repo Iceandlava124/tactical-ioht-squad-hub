@@ -1,0 +1,38 @@
+[Unit]
+Description=Squad Hub - soldier vitals ingestion and MQTT store-and-forward
+Documentation=file:/opt/squad-hub/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=squadhub
+Group=squadhub
+WorkingDirectory=/opt/squad-hub
+Environment=PYTHONUNBUFFERED=1
+Environment=HUB_DB_PATH=/var/lib/squad-hub/hub.db
+Environment=HUB_BIND=127.0.0.1
+Environment=HUB_PORT=5000
+Environment=HUB_MQTT_HOST=127.0.0.1
+Environment=HUB_MQTT_PORT=1883
+Environment=HUB_MQTT_CLIENT_ID=squad-hub-410c
+Environment=HUB_TOPIC_PREFIX=tactical
+Environment=HUB_BATCH_SIZE=50
+Environment=HUB_PUBLISH_INTERVAL=1.0
+Environment=HUB_MAX_BACKLOG=100000
+ExecStart=/opt/squad-hub/.venv/bin/python -m hub.service
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=mixed
+
+# --- Hardening (headless board, least privilege) -----------------------------
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/squad-hub
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

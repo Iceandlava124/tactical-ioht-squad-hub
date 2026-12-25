@@ -1,0 +1,26 @@
+stateDiagram-v2
+    [*] --> NORMAL
+
+    NORMAL --> WARNING: HR > 110 OR SpO2 92–94 OR node flag 1
+    NORMAL --> CRITICAL: HR <45 or >160 OR SpO2 <92 OR node flag 2
+
+    WARNING --> NORMAL: vitals recover
+    WARNING --> CRITICAL: hard physiological rule or node flag 2
+
+    CRITICAL --> WARNING: improve but remain warning
+    CRITICAL --> NORMAL: vitals return to normal
+
+    state NORMAL {
+        [*] --> Routine
+        Routine --> Routine: transmit every 10 s
+    }
+
+    state WARNING {
+        [*] --> Priority
+        Priority --> Priority: priority transmit on escalation
+    }
+
+    state CRITICAL {
+        [*] --> Immediate
+        Immediate --> Immediate: priority + ACK
+    }

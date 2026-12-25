@@ -1,0 +1,40 @@
+flowchart LR
+    subgraph Node[Layer 1 - Soldier Node]
+        MAX[MAX30102 or simulator]
+        MCU[ESP32-S2 - FreeRTOS sensorTask + linkTask]
+        SEQ[Persistent 32-bit seq in NVS]
+        MAX --> MCU --> SEQ
+    end
+
+    subgraph Security[Layer 2 - AES-128-GCM]
+        GCM[AES-128-GCM - 32-byte frame]
+        FRAME[40-byte link packet]
+        SEQ --> GCM --> FRAME
+    end
+
+    subgraph Link[Layer 3 - Wi-Fi / MQTT]
+        WIFI[Wi-Fi STA 2.4 GHz]
+        BROKER[(Mosquitto on 410c - TCP 1883, WS 9001)]
+        FRAME --> WIFI
+        WIFI <-->|TCP 1883, bench plaintext| BROKER
+        BROKER <-->|mdp/+/vitals and mdp/+/ack| ACC[Accumulator]
+    end
+
+    subgraph Board[Layer 3 RX + Layer 4 - DragonBoard 410c]
+        ACC --> VERIFY[GCM verify + replay peek]
+        VERIFY --> STATE[(replay state SQLite)]
+        VERIFY --> OUTBOX[(outbox SQLite - synchronous=FULL)]
+        OUTBOX --> FLUSH[HTTP flusher]
+        OUTBOX -.->|400/413/422| DEAD[(outbox_dead)]
+        FLUSH -->|POST /ingest :5000| HUB[Hub service]
+        HUB --> STORE[(hub.db WAL)]
+        STORE --> WORKER[MQTT worker QoS 1]
+    end
+
+    subgraph Command[Layer 5 - Laptop]
+        DASH[React dashboard]
+    end
+
+    ACC -->|priority ACK after spool+commit| BROKER
+    WORKER -->|tactical/soldier/id/telemetry + alerts| BROKER
+    BROKER -->|WebSocket 9001| DASH

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tactical-ioht-squad-hub"
+version = "1.0.0"
+description = "Headless Tactical IoHT pipeline: ESP32-S2 node -> AES-GCM -> Wi-Fi/MQTT -> DragonBoard hub -> MQTT dashboard"
+requires-python = ">=3.10"
+dependencies = [
+    "paho-mqtt>=1.6.1,<2.0",
+]
+
+[project.optional-dependencies]
+security = ["cryptography>=41", "pycryptodome>=3.18"]
+
+[tool.setuptools.packages.find]
+include = ["hub*", "security*", "wifi_link*", "tests*"]
+exclude = ["dashboard*", "node_modules*", ".venv*"]
+
+[project.scripts]
+squad-hub = "hub.service:main"
+squad-hub-rx = "wifi_link.dragonboard_rx.main:main"

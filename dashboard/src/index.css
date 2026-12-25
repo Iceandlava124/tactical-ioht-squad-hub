@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #070c0f;
+  color: #d6e4ea;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle tactical grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.panel {
+  @apply bg-panel border border-edge rounded-sm;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.panel-head {
+  @apply flex items-center justify-between px-3 py-2 border-b border-edge text-[10px] tracking-[0.22em] uppercase text-slate-400;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1014;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2b33;
+  border-radius: 4px;
+}

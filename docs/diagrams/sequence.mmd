@@ -1,0 +1,42 @@
+sequenceDiagram
+    participant Node as ESP32-S2 + MAX30102
+    participant Broker as Mosquitto on 410c
+    participant Acc as Accumulator
+    participant Verify as FrameVerifier
+    participant OB as Outbox SQLite
+    participant Hub as Hub service :5000
+    participant DB as hub.db WAL
+    participant UI as Dashboard (WS 9001)
+
+    Node->>Node: Read vitals, classify alert, persist/advance 32-bit seq
+    Node->>Node: AES-128-GCM encrypt frame -> 40-byte DATA packet
+    Node->>Broker: Publish mdp/node/vitals (QoS 1)
+    Broker-->>Node: MQTT PUBACK (broker receipt only)
+    Broker->>Acc: Deliver DATA packet
+    Acc->>Verify: verify_for_ack(frame, advance=False)
+    Verify-->>Acc: GCM + soldier_id check, read-only replay peek
+    alt Tampered or malformed
+        Acc-->>Broker: No application ACK
+    else Authentic replay (seq <= last_seq)
+        Acc-->>Broker: Priority ACK only (no dispatch, no state change)
+    else Fresh authenticated frame
+        Acc->>OB: put(reading) - durable spool write
+        Acc->>Verify: commit_seq(soldier_id, seq)
+        Verify-->>Acc: last_seq advanced
+        Acc-->>Broker: Priority ACK (or none for routine)
+        Acc->>OB: fetch FIFO batch
+        Acc->>Hub: POST /ingest (JSON)
+        alt Hub 200 (stored or idempotent duplicate)
+            Hub->>DB: insert synced=0 / return existing row id
+            Hub-->>Acc: 200 {id}
+            Acc->>OB: remove row
+            Hub->>Broker: Publish tactical/soldier/id/telemetry (+ alerts) QoS 1
+            Broker-->>Hub: PUBACK -> synced=1
+            Broker->>UI: Telemetry JSON
+        else Hub 400/413/422 (reading permanently invalid)
+            Hub-->>Acc: 422 {status: rejected, error}
+            Acc->>OB: move row to outbox_dead (does not block FIFO)
+        else Hub unreachable / timeout / 5xx / 401/403/404
+            Acc->>OB: mark attempt; keep row queued; retry in 2 s
+        end
+    end

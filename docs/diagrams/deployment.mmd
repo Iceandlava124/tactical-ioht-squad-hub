@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph Soldier[Soldier Node]
+        W[Wearable]
+        E[ESP32-S2]
+        S[Max30102]
+        WF[Wi-Fi 2.4 GHz STA]
+        W --> S
+        S --> E
+        E --> WF
+    end
+
+    subgraph AP[Phone Hotspot / 2.4 GHz WPA2 AP]
+        NET((Hotspot))
+    end
+
+    subgraph Hub[DragonBoard 410c]
+        BR[(Mosquitto 1883 TCP\n9001 WS)]
+        RX[Accumulator\nmdp/+/vitals]
+        SEC[Verifier + replay peek]
+        SDB[(telemetry_state.sqlite3)]
+        OUT[(outbox SQLite\nsynchronous=FULL)]
+        DEAD[(outbox_dead)]
+        H[Hub service :5000]
+        DB[(hub.db WAL)]
+        RX --> SEC --> OUT --> H
+        SEC --> SDB
+        OUT -.->|permanent 4xx| DEAD
+        H <--> DB
+        H --> BR
+        BR --> RX
+    end
+
+    subgraph Laptop[Laptop Command Post]
+        D[React dashboard]
+    end
+
+    WF -->|Wi-Fi 2.4 GHz| NET
+    NET -->|TCP 1883| BR
+    BR -->|WebSocket 9001| D

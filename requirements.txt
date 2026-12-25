@@ -1,0 +1,4 @@
+# Only one third-party dependency; everything else is Python 3 stdlib.
+# paho-mqtt 1.x keeps the classic Client(callback_api_version=VERSION1) API used
+# by the worker; pin to avoid the 2.x callback signature change on old boards.
+paho-mqtt>=1.6.1,<2.0

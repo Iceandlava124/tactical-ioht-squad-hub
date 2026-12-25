@@ -1,0 +1,20 @@
+flowchart TD
+    A[40-byte packet on mdp/+/vitals] --> B{Structure valid?}
+    B -->|No| X[Log + drop, no ACK]
+    B -->|Yes| C{GCM tag and soldier_id valid?}
+    C -->|No| X
+    C -->|Yes| E{seq_num > last_seq?}
+    E -->|No| R[Authentic replay: priority ACK only, no dispatch]
+    E -->|Yes| F[Spool reading to outbox SQLite]
+    F -->|write fails| X2[No ACK; node retries]
+    F -->|ok| G[commit_seq advances last_seq]
+    G --> H{Priority?}
+    H -->|Yes| I[Publish priority ACK]
+    H -->|No| J[Flusher POST /ingest]
+    I --> J
+    J --> K{Hub response}
+    K -->|200 stored or duplicate| L[Remove from outbox]
+    K -->|400/413/422| M[Move to outbox_dead with reason]
+    K -->|timeout / 5xx / 401 / 403 / 404| N[Keep queued; retry later]
+    L --> O[Hub validates + dedupes on soldier_id, seq_num]
+    O --> P[Insert synced=0] --> Q[Dashboard MQTT topics QoS 1]

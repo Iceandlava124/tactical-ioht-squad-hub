@@ -1,0 +1,37 @@
+[Unit]
+Description=Squad Hub - Wi-Fi/MQTT accumulator (Layer 3 receiver)
+Documentation=file:/opt/squad-hub/README.md
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=squadhub
+Group=squadhub
+WorkingDirectory=/opt/squad-hub
+Environment=PYTHONUNBUFFERED=1
+Environment=MDP_STATE_DB=/var/lib/squad-hub/telemetry_state.sqlite3
+Environment=MDP_OUTBOX_DB=/var/lib/squad-hub/telemetry_outbox.sqlite3
+Environment=HUB_INGEST_URL=http://127.0.0.1:5000/ingest
+Environment=MDP_MQTT_HOST=127.0.0.1
+Environment=MDP_MQTT_PORT=1883
+Environment=MDP_VITALS_TOPIC=mdp/+/vitals
+# Put MDP_PSK_HEX (and optional broker credentials) in this file, mode 0600:
+#   MDP_PSK_HEX=000102030405060708090a0b0c0d0e0f
+EnvironmentFile=-/etc/squad-hub/accumulator.env
+ExecStart=/opt/squad-hub/.venv/bin/python -m wifi_link.dragonboard_rx.main
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+KillMode=mixed
+
+# --- Hardening (headless board, least privilege) -----------------------------
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/squad-hub
+PrivateTmp=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,47 @@
+erDiagram
+    READINGS {
+        integer id PK
+        integer soldier_id
+        integer seq_num
+        integer timestamp
+        real hr_bpm
+        real spo2_pct
+        real battery_pct
+        integer node_alert_flag
+        real rssi
+        real snr
+        text severity
+        integer received_at
+        integer synced
+        integer publish_attempts
+    }
+
+    NODE_STATE {
+        integer soldier_id PK
+        integer last_seq
+    }
+
+    OUTBOX {
+        integer id PK
+        integer soldier_id
+        integer seq_num
+        text payload
+        real created_at
+        integer attempts
+        text last_error
+    }
+
+    OUTBOX_DEAD {
+        integer id PK
+        integer original_id
+        integer soldier_id
+        integer seq_num
+        text payload
+        real created_at
+        integer attempts
+        text reason
+        real failed_at
+    }
+
+    READINGS }o--|| NODE_STATE : "same soldier"
+    OUTBOX }o--|| NODE_STATE : "deduped by (soldier_id, seq_num)"
