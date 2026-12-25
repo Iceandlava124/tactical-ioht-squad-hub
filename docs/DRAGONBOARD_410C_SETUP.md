@@ -21,7 +21,7 @@ Date: 2026-12-25
 - WCN3620 2.4 GHz Wi-Fi via NetworkManager profile (SSID/password **not committed**; configure locally via `nmcli` or `nmtui`, see `.env.example`).
 - SSH key: generate your own keypair and copy the public key to `~linaro/.ssh/authorized_keys`.
 - DHCP IP changes on this router; assign a static IP via your NetworkManager profile (example: `192.168.1.50/24`, gateway `192.168.1.1`) using `nmcli` or `nmtui`.
-- SSH: `ssh -i ...\sshkey\id_ed25519 linaro@192.168.1.50`.
+- SSH: `ssh -i <your-key> linaro@<board-ip>`.
 
 ## Hub pipeline (live on the board)
 - systemd units `squad-hub.service` (ingest `127.0.0.1:5000`, `/health`) and `squad-hub-rx.service` (MQTT `mdp/+/vitals` → verify → spool → ACK → POST `/ingest`), enabled + active.
@@ -46,7 +46,5 @@ Date: 2026-12-25
 
 ## Rollback / recovery
 - EDL/QDL via WSL2 + usbipd (`--no-zlp-aware-host`), or fastboot (Vol- + power).
-- Known-good staged images in `C:\Users\gudae\AppData\Local\Temp\opencode\db410c\`:
-  - `boot-linaro-sid-dragonboard-410c-1125.img`
-  - `linaro-sid-developer-dragonboard-410c-1125-wifi.img` (21.12 rootfs + Wi-Fi + SSH key)
-- Working-state snapshot: `C:\Users\gudae\AppData\Local\Temp\opencode\final-working-state.tgz`.
+- Known-good staged images live in `artifacts/` (not committed; download the 21.12 S3 images locally).
+- Working-state snapshot: keep outside the repo (e.g. `~/backups/dragonboard410c-final-working-state.tgz`).
