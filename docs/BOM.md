@@ -4,7 +4,7 @@
 
 | Item | Purpose | Qty | Status |
 |------|---------|-----|--------|
-| ESP32-S2-DevKitM-1 (2.4 GHz Wi-Fi) | Soldier wearable MCU | 1+ | Required |
+| ESP32 DevKit (2.4 GHz Wi-Fi) | Soldier wearable MCU | 1+ | Required |
 | MAX30102 sensor | HR/SpO2 acquisition (simulated on bench without it) | 1+ | Required |
 | DragonBoard 410c (1 GB RAM) | Squad hub: Mosquitto broker + accumulator + Hub | 1 | Required |
 | Phone hotspot (2.4 GHz, WPA2) or 2.4 GHz AP | Bench network + DHCP | 1 | Required |
@@ -29,7 +29,7 @@
 
 ## 4. Firmware dependencies
 
-- Arduino ESP32 core (or ESP-IDF) — ESP32-S2 target
+- Arduino ESP32 core (or ESP-IDF) — classic ESP32 target
 - MAX30102 library
 - MQTT library with QoS 1 publish + Last Will support: `arduino-mqtt` ("MQTT" by Joel Gaehwiler)
 - mbedtls AES-GCM (bundled with Arduino-ESP32)

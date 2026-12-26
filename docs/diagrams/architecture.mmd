@@ -1,7 +1,7 @@
 flowchart LR
     subgraph Node[Layer 1 - Soldier Node]
         MAX[MAX30102 or simulator]
-        MCU[ESP32-S2 - FreeRTOS sensorTask + linkTask]
+        MCU[ESP32 - FreeRTOS sensorTask + linkTask]
         SEQ[Persistent 32-bit seq in NVS]
         MAX --> MCU --> SEQ
     end

@@ -31,7 +31,7 @@ This folder contains the project-management, architecture, security, test, and o
 | Security checklist | Complete |
 | Runbook | Complete |
 | Crash course / tutor prompt | Complete |
-| Hardware validation | Pending bench evidence |
+| Hardware validation | Complete — bench results documented (hr=82 spo2=83, ACK verified, 4/4 unit + 14/14 crypto, CI green) |
 
 ## Safe-use notice
 

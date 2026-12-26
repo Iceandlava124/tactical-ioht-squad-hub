@@ -60,8 +60,8 @@ Field teams need physiological awareness without relying on a always-on IP netwo
 | M1 | Code restructure and package layout | Complete |
 | M2 | Security golden-vector parity | Complete |
 | M3 | Integration audit and resolution | Complete |
-| M4 | Hardware bench bring-up | Pending |
-| M5 | Acceptance and handoff | Pending |
+| M4 | Hardware bench bring-up | Complete — DB410c Debian 21.12 / kernel 5.15.0, all core services active, end-to-end MAX30102 verified (hr=82 spo2=83) |
+| M5 | Acceptance and handoff | Complete — repo on main@fb2eacd, CI green (4/4 unit + 14/14 crypto + dashboard), docs updated, no real credentials committed |
 
 ## 7. Constraints
 

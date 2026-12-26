@@ -34,11 +34,11 @@ Teach me to understand and defend the design, not just to recite it.
 - **Goal:** acquire soldier HR, SpO2, and battery; encrypt/authenticate the
   reading end-to-end; transport it over Wi-Fi/MQTT; verify, durably spool, and
   forward it to a hub that stores it and publishes it to a laptop dashboard.
-- **Hardware:** two ESP32-S2-DevKitM-1 nodes with MAX30102 sensors (or a
+- **Hardware:** two classic ESP32 DevKit nodes with MAX30102 sensors (or a
   simulator), a phone 2.4 GHz WPA2 hotspot, a DragonBoard 410c (ARM64, 1 GB RAM)
   running Mosquitto + hub + accumulator, and a laptop browser for the dashboard.
 - **Layers:**
-  - L1 Sensing — ESP32-S2, MAX30102, FreeRTOS (`sensorTask` priority 1,
+  - L1 Sensing — ESP32, MAX30102, FreeRTOS (`sensorTask` priority 1,
     `linkTask` priority 2, 8-slot queue), alert classification
     NORMAL/WARNING/CRITICAL.
   - L2 Security — AES-128-GCM, 32-byte frame:

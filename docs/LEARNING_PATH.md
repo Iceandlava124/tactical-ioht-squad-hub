@@ -23,7 +23,7 @@ to understand or defend this project.
    section). The 5 layers:
    - **L1 Sensing** — MAX30102 or simulator → vitals sample
    - **L2 Security** — AES-128-GCM frame (32 B)
-   - **L3 Transport** — ESP32-S2 → Wi-Fi → MQTT → accumulator → HTTP
+   - **L3 Transport** — ESP32 → Wi-Fi → MQTT → accumulator → HTTP
    - **L4 Hub** — validate → SQLite → MQTT publish
    - **L5 Dashboard** — browser over WebSocket
 2. Read `STRUCTURE.md` to map files to layers.
@@ -34,7 +34,7 @@ to understand or defend this project.
    ```
    You should see 4/4 and 14/14 OK.
 4. Trace one reading mentally: `sensorTask` → queue → `linkTask` → AES-GCM →
-   40-byte packet → `mdp/s2-node-1/vitals` → accumulator verify → outbox →
+   40-byte packet → `mdp/itest1/vitals` → accumulator verify → outbox →
    `POST /ingest` → `hub.db` → `tactical/soldier/1/telemetry` → dashboard.
 
 **Checkpoint:** name the five layers and one file per layer.

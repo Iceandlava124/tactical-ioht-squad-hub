@@ -2,7 +2,7 @@
 
 ## 1. Functional requirements
 
-### Layer 1 — ESP32-S2 soldier node
+### Layer 1 — ESP32 soldier node
 | ID | Requirement |
 |----|-------------|
 | L1-01 | Read MAX30102 HR and SpO2 at 100 samples/s with a 100-sample window. |
