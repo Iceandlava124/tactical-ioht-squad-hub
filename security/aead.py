@@ -55,6 +55,10 @@ __all__ = [
 # Crypto backend (auto-detect; prefer `cryptography`, fall back to pycryptodome)
 # ---------------------------------------------------------------------------
 try:
+    from cryptography.exceptions import InvalidTag as _InvalidTag  # type: ignore
+except ImportError:  # pragma: no cover
+    _InvalidTag = None
+try:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM  # type: ignore
     _BACKEND = "cryptography"
 except ImportError:  # pragma: no cover - exercised only when crypto absent
@@ -277,10 +281,15 @@ class FrameVerifier:
                 "alert_flag": int(alert),
             }
         except (ValueError, struct.error, ReplayError, sqlite3.Error) as exc:
-            # ValueError covers a GCM tag mismatch (InvalidTag). Debug-level:
-            # the accumulator already logs a coarse rejection at WARNING.
+            # ValueError covers a GCM tag mismatch on older `cryptography`;
+            # newer releases raise cryptography.exceptions.InvalidTag directly.
             log.debug("frame rejected (%s): %s", type(exc).__name__, exc)
             return False, None
+        except Exception as exc:
+            if _InvalidTag is not None and isinstance(exc, _InvalidTag):
+                log.debug("frame rejected (InvalidTag)")
+                return False, None
+            raise
 
     def verify_and_decrypt(self, frame_bytes: bytes) -> Optional[Dict[str, Any]]:
         """
