@@ -4,12 +4,14 @@ This folder contains the project-management, architecture, security, test, and o
 
 ## Start here
 
-1. [Project Charter](PROJECT_CHARTER.md)
-2. [Requirements](REQUIREMENTS.md)
-3. [Architecture diagrams](diagrams/README.md)
-4. [Test plan](TEST_PLAN.md)
-5. [Runbook](RUNBOOK.md)
-6. [Release / Handoff Checklist](RELEASE_CHECKLIST.md)
+1. [First-Year Primer](roles/00-first-year-primer.md) — plain-English glossary (read first)
+2. [Role Handbooks for our 5-person team](roles/README.md) — pick your seat
+3. [Project Charter](PROJECT_CHARTER.md)
+4. [Requirements](REQUIREMENTS.md)
+5. [Architecture diagrams](diagrams/README.md)
+6. [Test plan](TEST_PLAN.md)
+7. [Runbook](RUNBOOK.md)
+8. [Release / Handoff Checklist](RELEASE_CHECKLIST.md)
 
 ## Full index
 

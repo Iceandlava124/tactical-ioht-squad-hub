@@ -7,6 +7,9 @@ full DragonBoard 410c + ESP32 bench bring-up. **Bench-only defaults** (anonymous
 broker, deterministic PSK, Wi‑Fi placeholders) are documented in `.env.example`;
 replace them before any real deployment.
 
+**How to study:** [First-Year Primer](docs/roles/00-first-year-primer.md) →
+your [Role Handbook](docs/roles/README.md) → [Step-by-Step Crash Course](docs/LEARNING_PATH.md).
+
 **Project documentation:** [docs/README.md](docs/README.md)  
 **Document index:** [docs/DOCUMENT_INDEX.md](docs/DOCUMENT_INDEX.md)  
 **Final structure:** [STRUCTURE.md](STRUCTURE.md)
